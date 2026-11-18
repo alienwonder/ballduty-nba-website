@@ -35,6 +35,23 @@ export type Game = {
    * hearts existed, and the page then shows no hearts.
    */
   hearts: Record<string, number> | null;
+  /**
+   * The console's words for this battle (Nov 18, 2026), the same entry the
+   * app's Home card reads, so one edit changes both. Null when the console
+   * has written none. See `headlineFor`.
+   */
+  card: ConsoleWords | null;
+};
+
+/**
+ * The parts of the console's card the site uses: a longer headline written
+ * for the site, and the app's Coming up and Live words. Blanks such as
+ * `{homename}` are filled in `headlineFor`.
+ */
+export type ConsoleWords = {
+  webHeadline: string | null;
+  comingUp: { headline: string | null; line: string | null };
+  live: { headline: string | null; line: string | null };
 };
 
 export type FanBattleFile = {
@@ -79,6 +96,20 @@ function topFor(v: unknown, codes: string[]): Record<string, TopEntry[]> {
   );
 }
 
+const textOf = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v.trim() : null);
+
+function parseCard(v: unknown): ConsoleWords | null {
+  if (!isObj(v)) return null;
+  const words = isObj(v.words) ? v.words : {};
+  const pair = (w: unknown) => ({
+    headline: isObj(w) ? textOf(w.headline) : null,
+    line: isObj(w) ? textOf(w.line) : null,
+  });
+  const card = { webHeadline: textOf(v.webHeadline), comingUp: pair(words.comingUp), live: pair(words.live) };
+  const any = card.webHeadline || card.comingUp.headline || card.comingUp.line || card.live.headline || card.live.line;
+  return any ? card : null;
+}
+
 function parseGame(v: unknown): Game | null {
   if (!isObj(v) || !isStr(v.gameId) || !isStr(v.scheduled)) return null;
   if (Number.isNaN(Date.parse(v.scheduled))) return null;
@@ -104,6 +135,7 @@ function parseGame(v: unknown): Game | null {
     top: topFor(v.top, codes),
     winner,
     hearts: isObj(v.hearts) ? numbersFor(v.hearts, codes) : null,
+    card: parseCard(v.card),
   };
 }
 
@@ -175,13 +207,61 @@ export type Headline = { headline: string; line: string };
 export type Headlines = Record<string, Headline>;
 
 /**
- * The headline above a Fan Battle: the approved one from
- * src/data/fan-battle-headlines.json if there is one (see headlines.ts),
- * otherwise plain wording built from the two fanbases.
+ * The console's words with their blanks filled, or null when there are none
+ * or a blank can't be filled here. The site knows the two teams, so it fills
+ * {away}, {home}, {awayname} and {homename}; a blank about a player, such as
+ * {team}, means the words were written for the app alone.
+ */
+export function fillTeamBlanks(text: string | null, game: Game): string | null {
+  if (!text) return null;
+  const values: Record<string, string> = {
+    away: game.away.code,
+    home: game.home.code,
+    awayname: nickname(game.away.code, game.away.name),
+    homename: nickname(game.home.code, game.home.name),
+  };
+  let missing = false;
+  const out = text.replace(/\{([a-zA-Z]+)\}/g, (_, name: string) => {
+    const v = values[name.toLowerCase()];
+    if (!v) missing = true;
+    return v ?? "";
+  });
+  return missing ? null : out.trim() || null;
+}
+
+/** The console's headline and line for this game's state, filled, either of which may be null. */
+function consoleWords(game: Game): { headline: string | null; line: string | null } {
+  const card = game.card;
+  if (!card) return { headline: null, line: null };
+  const words = game.state === "live" ? card.live : card.comingUp;
+  return {
+    headline:
+      (game.state === "live" ? fillTeamBlanks(words.headline, game) : null) ??
+      fillTeamBlanks(card.webHeadline, game) ??
+      fillTeamBlanks(words.headline, game),
+    line: fillTeamBlanks(words.line, game),
+  };
+}
+
+/**
+ * The headline above a Fan Battle. First the console's words, from the
+ * battle's entry in the file (Nov 18, 2026): the longer website headline,
+ * else the app's headline for the state, and the app's line. Then the
+ * approved ones in src/data/fan-battle-headlines.json (see headlines.ts),
+ * which retire after the first battle that uses the console. Then plain
+ * wording built from the two fanbases. Each of the headline and the line
+ * falls back on its own.
  */
 export function headlineFor(game: Game, headlines: Headlines): Headline {
-  const written = headlines[game.gameId];
-  if (written) return written;
+  const fromConsole = consoleWords(game);
+  const fallback = headlines[game.gameId] ?? plainHeadline(game);
+  return {
+    headline: fromConsole.headline ?? fallback.headline,
+    line: fromConsole.line ?? fallback.line,
+  };
+}
+
+function plainHeadline(game: Game): Headline {
   const a = fanbase(game.away);
   const h = fanbase(game.home);
   if (game.state === "live") {
@@ -198,7 +278,7 @@ export function headlineFor(game: Game, headlines: Headlines): Headline {
 
 /** The short line for a smaller card, or null when nobody has written one. */
 export function cardLineFor(game: Game, headlines: Headlines): string | null {
-  return headlines[game.gameId]?.line ?? null;
+  return consoleWords(game).line ?? headlines[game.gameId]?.line ?? null;
 }
 
 /**
