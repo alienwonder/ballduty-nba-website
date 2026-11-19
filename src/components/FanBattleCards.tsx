@@ -23,7 +23,7 @@ import {
 } from "@/lib/fanBattle";
 import { nickname, posterColours, sideColours } from "@/lib/teams";
 
-export const BEST_10_RULE = "Each side's best 10 players are added up. The bigger total wins.";
+export const BEST_10_RULE = "Each side's best 10 fans are added up. The bigger total wins.";
 
 export function resultsHref(game: Game) {
   return `/results/${encodeURIComponent(game.gameId)}`;

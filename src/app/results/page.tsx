@@ -25,7 +25,7 @@ export default async function ResultsPage() {
       <h1 className="font-display text-4xl sm:text-5xl">Fan Battle results</h1>
       <p className="mt-4 text-[var(--muted)] max-w-[640px] leading-relaxed">
         Every Fan Battle so far, newest first. Results are published here with the leaderboard
-        name and points of each side&rsquo;s top 10 players.
+        name and points of each side&rsquo;s top 10 fans.
       </p>
 
       {results.length === 0 ? (

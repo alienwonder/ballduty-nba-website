@@ -1,5 +1,9 @@
 # Changelog — NextBucket website
 
+## Nov 19, 2026 — "Best 10 fans", not "best 10 players"
+
+In a basketball app, "players" reads as the players on the court, so the Fan Battle rule now says fans, as the app's Fan Battle card has since Nov 19, 2026 (Pete). "Each side's best 10 fans are added up" on the home page's description and steps, How to play, the poster's rule, and the console's default lines in `src/lib/fanBattle.ts`, and "each side's top 10 fans" on the Results page. The privacy policy still says "players", because there it means people using the app, and its wording is Pete's to change. Checked with the type check and `npm run build`. Files: `src/app/page.tsx`, `src/app/how-to-play/page.tsx`, `src/app/results/page.tsx`, `src/components/FanBattleCards.tsx`, `src/components/FanBattleHome.tsx`, `src/lib/fanBattle.ts`.
+
 ## Nov 18, 2026 — A "You v Them" poster when no Fan Battle is on
 
 Pete found the home page nearly empty once every Fan Battle in the file had finished, none of them had the 20 fans a result needs to show, and the next one wasn't nominated yet. The page fell back to one heading, a paragraph and the store badges. Now it shows a poster in the same style as a real Fan Battle: the slanted headline "Your fanbase against theirs.", a split in burnt orange and indigo (no team's colours) with the court lines and VS, "You" and "Them" in place of team codes, and a bar saying the next Fan Battle goes up there before tip-off. Under it go three steps (pick your side, call the next basket, the best 10 decide it) and the store badges. A real Fan Battle takes over as soon as one is in the file. `NothingScheduled` in `src/components/FanBattleHome.tsx`; `Label`, `CourtLines` and `Versus` are now exported from `FanBattleCards.tsx` so both posters share them. Pete saw the mockup and said go with it. Checked locally against the real file on a computer and at phone width, with no sideways scroll.

@@ -14,7 +14,7 @@ export const revalidate = 30;
 export const metadata: Metadata = {
   title: { absolute: "NBA Fan Battles | NextBucket" },
   description:
-    "Your fanbase against theirs. Back your team, call the next basket in NextBucket while you watch the NBA, and each side's best 10 players are added up.",
+    "Your fanbase against theirs. Back your team, call the next basket in NextBucket while you watch the NBA, and each side's best 10 fans are added up.",
 };
 
 export default async function HomePage() {

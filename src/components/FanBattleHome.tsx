@@ -145,7 +145,7 @@ const COMING_SOON_SHADOW = ["#7C2D12", "#1E1B4B"] as const;
 const STEPS = [
   { title: "Pick your side", text: "Back your team in NextBucket before tip-off. It's free." },
   { title: "Call the next basket", text: "While you watch, call who scores next. Every call you land adds to your side's score." },
-  { title: "The best 10 decide it", text: "Each side's best 10 players are added up, and the bigger total wins." },
+  { title: "The best 10 decide it", text: "Each side's best 10 fans are added up, and the bigger total wins." },
 ];
 
 function NothingScheduled() {
