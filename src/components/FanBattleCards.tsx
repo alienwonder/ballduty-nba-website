@@ -76,6 +76,7 @@ function Poster({ game, colours, headline }: { game: Game; colours: [string, str
   const poster = posterColours(game.away.code, game.home.code);
   const live = game.state === "live";
   const heartsOpen = useHeartsOpen(game);
+  const slim = game.pictures.length > 0;
   return (
     <div>
       <Label>
@@ -110,15 +111,30 @@ function Poster({ game, colours, headline }: { game: Game; colours: [string, str
       />
 
       <div
-        className="relative mt-8 overflow-hidden rounded-lg"
+        className={`relative overflow-hidden rounded-lg ${slim ? "mt-3" : "mt-8"}`}
         style={{ background: `linear-gradient(100deg, ${poster.fill[0]} 0 50%, ${poster.fill[1]} 50% 100%)` }}
       >
-        <CourtLines />
-        <div className="relative grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center gap-x-3 gap-y-4 px-4 pt-6 pb-6 sm:px-8 sm:pt-10 sm:pb-8">
-          <Versus />
-          <PosterSide game={game} side={game.away} colour={poster.fill[0]} shadow={poster.shadow[0]} align="left" />
-          <PosterSide game={game} side={game.home} colour={poster.fill[1]} shadow={poster.shadow[1]} align="right" />
-        </div>
+        {slim ? (
+          // With banner pictures above, the big codes and VS only repeat
+          // them (Pete, Nov 22, 2026), so this keeps just what the pictures
+          // can't do: each team's Join button and hearts, on its own colour,
+          // dimmed so the pictures stay the loud part.
+          (!live || heartsOpen) && (
+            <div className="relative grid grid-cols-2 gap-3 bg-black/35 px-4 py-4 sm:px-8">
+              <SlimSide game={game} side={game.away} colour={poster.fill[0]} align="left" />
+              <SlimSide game={game} side={game.home} colour={poster.fill[1]} align="right" />
+            </div>
+          )
+        ) : (
+          <>
+            <CourtLines />
+            <div className="relative grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center gap-x-3 gap-y-4 px-4 pt-6 pb-6 sm:px-8 sm:pt-10 sm:pb-8">
+              <Versus />
+              <PosterSide game={game} side={game.away} colour={poster.fill[0]} shadow={poster.shadow[0]} align="left" />
+              <PosterSide game={game} side={game.home} colour={poster.fill[1]} shadow={poster.shadow[1]} align="right" />
+            </div>
+          </>
+        )}
         <div className="relative bg-black/55 px-4 py-4 sm:px-8 sm:py-5">
           {live ? (
             <div className="grid gap-5">
@@ -216,6 +232,21 @@ function PosterSide({
           {heartsOpen && <HeartButton game={game} side={side} />}
         </div>
       )}
+    </div>
+  );
+}
+
+/** One team's half of the slim row: its Join button and hearts. */
+function SlimSide({ game, side, colour, align }: { game: Game; side: Side; colour: string; align: "left" | "right" }) {
+  const heartsOpen = useHeartsOpen(game);
+  const right = align === "right";
+  if (game.state !== "upcoming" && !heartsOpen) return <div />;
+  return (
+    <div className={`flex flex-wrap items-center gap-2 min-w-0 ${right ? "justify-end" : "justify-start"}`}>
+      {game.state === "upcoming" && (
+        <PosterBackButton code={side.code} label={`Join the ${nickname(side.code, side.name)}`} colour={colour} />
+      )}
+      {heartsOpen && <HeartButton game={game} side={side} />}
     </div>
   );
 }

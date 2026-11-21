@@ -1,5 +1,9 @@
 # Changelog — NextBucket website
 
+## Nov 22, 2026 — Under the banner pictures, a slim row instead of the full poster
+
+Pete asked whether the team poster still fitted under the new banner pictures. Its big team codes, colour split and VS only repeated the pictures, but it held the only Join buttons, hearts and fan count on the page. So when a battle has pictures, the poster shrinks to one row under them: each team's Join button and hearts on its own colour, dimmed, then the fan count bar or "Teams are open" line as before. A battle without pictures keeps the full poster. During a game with hearts off the row is left out, so there's no empty band. Checked locally on a computer and at phone width with the real file, and with no sideways scroll. Type check and build pass. File: `src/components/FanBattleCards.tsx`.
+
 ## Nov 22, 2026 — "Join" and "team", never "Back" or "side"
 
 Pete: "Back" isn't how Americans talk about a team, and it makes the site sound like a betting site. The app has said "Join" and "Team" since Nov 16, 2026, and now the site does too. The poster's buttons say "Join the Knicks", the cards' buttons "Join NYK", and the panel "Join Team NYK." with "tap Join NYK". How to play, the home page's steps and description, the Results pages ("23 joined Team NYK") and the console's default lines say "your team" and "each team's best 10". Code names such as `BackButton` are unchanged, because no visitor sees them. The privacy policy and terms still say "back a side", because their wording is Pete's to approve. Checked locally: no "Back" or "side" left on the home page. Type check and build pass.
