@@ -1,5 +1,15 @@
 # Changelog — NextBucket website
 
+## Nov 22, 2026 — The Fan Battle banner pictures, bigger than on the phone
+
+Pete asked for the app's Fan Battle banners on the website, bigger than in the app, and done by hand for now with the console doing it later. There was no need for a hand step, because the console already publishes each battle's pictures into `fan-battle.json` (the card's `art` and `moreArt`), the file the site reads. So the site shows them from there, and any picture Pete publishes in the console reaches the website with the next refresh of the file, with no deploy.
+
+The top Fan Battle shows its pictures across the site's full width, 1,136 pixels on a computer against about 330 on a phone, between the headline and the team poster. Each of the week's other Fan Battles shows its own pictures at the top of its card. They take turns with the app's timing, 4 seconds a picture with the first held 1.4 times as long and a 0.7-second fade, and stop while the pointer is over them or a dot has focus. With Reduce Motion on they don't turn by themselves. Dots under each set step through them. No button is drawn over any picture, "Join your team!" included (Pete), because the poster's own Back buttons are just below. A battle without pictures looks as before.
+
+Only pictures in the console's own folder of the bucket (`ballduty-nba-schedule/fan-battle/art/`) are shown. The pictures are served as they are, without Vercel's image resizing, because the console already makes each one 1280 × 720 and under 250 KB.
+
+Checked locally against the real file for today's three battles, POR @ NYK on top and NOP @ SAS and BOS @ SAC below: all 15 pictures load and turn, the dots work, and there's no sideways scroll on a computer or at phone width. The type check and `npm run build` pass. Files: `src/components/FanBattleSlides.tsx` (new), `src/components/FanBattleCards.tsx`, `src/lib/fanBattle.ts`, `CLAUDE.md`.
+
 ## Nov 19, 2026 — "Best 10 fans", not "best 10 players"
 
 In a basketball app, "players" reads as the players on the court, so the Fan Battle rule now says fans, as the app's Fan Battle card has since Nov 19, 2026 (Pete). "Each side's best 10 fans are added up" on the home page's description and steps, How to play, the poster's rule, and the console's default lines in `src/lib/fanBattle.ts`, and "each side's top 10 fans" on the Results page. The privacy policy still says "players", because there it means people using the app, and its wording is Pete's to change. Checked with the type check and `npm run build`. Files: `src/app/page.tsx`, `src/app/how-to-play/page.tsx`, `src/app/results/page.tsx`, `src/components/FanBattleCards.tsx`, `src/components/FanBattleHome.tsx`, `src/lib/fanBattle.ts`.

@@ -5,6 +5,7 @@
 
 import Link from "next/link";
 import { BackButton, JoinButton, PosterBackButton } from "@/components/GetAppPanel";
+import FanBattleSlides from "@/components/FanBattleSlides";
 import GameTime from "@/components/GameTime";
 import { HeartButton, HeartsResult, useHeartsOpen } from "@/components/Hearts";
 import {
@@ -97,6 +98,16 @@ function Poster({ game, colours, headline }: { game: Game; colours: [string, str
         {headline.headline}
       </h2>
       <p className="mt-4 text-lg sm:text-xl text-white/80 max-w-[60ch]">{headline.line}</p>
+
+      {/* The banner pictures at the site's full width, much bigger than on
+          the phone (Pete, Nov 22, 2026). */}
+      <FanBattleSlides
+        pictures={game.pictures}
+        label={`${game.away.code} @ ${game.home.code} Fan Battle pictures`}
+        priority
+        sizes="(min-width: 1200px) 1136px, 100vw"
+        className="mt-8"
+      />
 
       <div
         className="relative mt-8 overflow-hidden rounded-lg"
@@ -377,6 +388,12 @@ export function GameRow({ game, headlines = {} }: { game: Game; headlines?: Head
         style={{ background: `linear-gradient(90deg, ${poster.fill[0]} 50%, ${poster.fill[1]} 50%)` }}
       />
       <div className="p-5 sm:p-6">
+        <FanBattleSlides
+          pictures={game.pictures}
+          label={`${game.away.code} @ ${game.home.code} Fan Battle pictures`}
+          sizes="(min-width: 768px) 560px, 100vw"
+          className="mb-5"
+        />
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="font-condensed italic font-black text-3xl tracking-tight">
             {game.away.code} <span className="not-italic font-bold text-xl text-white/40">@</span> {game.home.code}

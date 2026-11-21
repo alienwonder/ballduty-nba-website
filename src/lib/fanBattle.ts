@@ -41,7 +41,17 @@ export type Game = {
    * has written none. See `headlineFor`.
    */
   card: ConsoleWords | null;
+  /**
+   * The battle's banner pictures, as the console publishes them for the app's
+   * Home card (Nov 22, 2026): the main picture first, then the rest in the
+   * console's order. Empty when the console has none, and the page then shows
+   * no slideshow.
+   */
+  pictures: Picture[];
 };
+
+/** One banner picture from the console. */
+export type Picture = { url: string; alt: string; width: number; height: number };
 
 /**
  * The parts of the console's card the site uses: a longer headline written
@@ -110,6 +120,31 @@ function parseCard(v: unknown): ConsoleWords | null {
   return any ? card : null;
 }
 
+// Only pictures in the console's own folder in the bucket, so a bad record
+// can't put someone else's picture on the home page.
+const PICTURE_HOME = "https://storage.googleapis.com/ballduty-nba-schedule/fan-battle/art/";
+
+function parsePicture(v: unknown): Picture | null {
+  if (!isObj(v) || !isStr(v.url) || !v.url.startsWith(PICTURE_HOME)) return null;
+  return {
+    url: v.url,
+    alt: textOf(v.alt) ?? "Fan Battle picture",
+    width: isNum(v.width) && v.width > 0 ? v.width : 1280,
+    height: isNum(v.height) && v.height > 0 ? v.height : 720,
+  };
+}
+
+/**
+ * The card's `art` then its `moreArt`. The app draws its own button over the
+ * picture marked `button`, and the site draws none (Pete, Nov 22, 2026), so
+ * that picture shows as it is.
+ */
+function parsePictures(v: unknown): Picture[] {
+  if (!isObj(v)) return [];
+  const more = Array.isArray(v.moreArt) ? v.moreArt : [];
+  return [v.art, ...more].map(parsePicture).filter((p): p is Picture => p !== null);
+}
+
 function parseGame(v: unknown): Game | null {
   if (!isObj(v) || !isStr(v.gameId) || !isStr(v.scheduled)) return null;
   if (Number.isNaN(Date.parse(v.scheduled))) return null;
@@ -136,6 +171,7 @@ function parseGame(v: unknown): Game | null {
     winner,
     hearts: isObj(v.hearts) ? numbersFor(v.hearts, codes) : null,
     card: parseCard(v.card),
+    pictures: parsePictures(v.card),
   };
 }
 
