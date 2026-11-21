@@ -1,5 +1,9 @@
 # Changelog — NextBucket website
 
+## Nov 22, 2026 — "Join" and "team", never "Back" or "side"
+
+Pete: "Back" isn't how Americans talk about a team, and it makes the site sound like a betting site. The app has said "Join" and "Team" since Nov 16, 2026, and now the site does too. The poster's buttons say "Join the Knicks", the cards' buttons "Join NYK", and the panel "Join Team NYK." with "tap Join NYK". How to play, the home page's steps and description, the Results pages ("23 joined Team NYK") and the console's default lines say "your team" and "each team's best 10". Code names such as `BackButton` are unchanged, because no visitor sees them. The privacy policy and terms still say "back a side", because their wording is Pete's to approve. Checked locally: no "Back" or "side" left on the home page. Type check and build pass.
+
 ## Nov 22, 2026 — The Fan Battle banner pictures, bigger than on the phone
 
 Pete asked for the app's Fan Battle banners on the website, bigger than in the app, and done by hand for now with the console doing it later. There was no need for a hand step, because the console already publishes each battle's pictures into `fan-battle.json` (the card's `art` and `moreArt`), the file the site reads. So the site shows them from there, and any picture Pete publishes in the console reaches the website with the next refresh of the file, with no deploy.

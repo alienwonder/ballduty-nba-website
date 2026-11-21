@@ -24,7 +24,7 @@ import {
 } from "@/lib/fanBattle";
 import { nickname, posterColours, sideColours } from "@/lib/teams";
 
-export const BEST_10_RULE = "Each side's best 10 fans are added up. The bigger total wins.";
+export const BEST_10_RULE = "Each team's best 10 fans are added up. The bigger total wins.";
 
 export function resultsHref(game: Game) {
   return `/results/${encodeURIComponent(game.gameId)}`;
@@ -211,7 +211,7 @@ function PosterSide({
       {(game.state === "upcoming" || heartsOpen) && (
         <div className={`mt-3 flex flex-wrap items-center gap-2 ${right ? "justify-end" : "justify-start"}`}>
           {game.state === "upcoming" && (
-            <PosterBackButton code={side.code} label={`Back the ${nickname(side.code, side.name)}`} colour={colour} />
+            <PosterBackButton code={side.code} label={`Join the ${nickname(side.code, side.name)}`} colour={colour} />
           )}
           {heartsOpen && <HeartButton game={game} side={side} />}
         </div>
@@ -231,7 +231,7 @@ function FanTug({ game, colours }: { game: Game; colours: [string, string] }) {
   if (!hasEnoughFans(game)) {
     return (
       <p className="text-center font-condensed font-bold uppercase tracking-[0.15em] text-sm sm:text-base text-white/90">
-        Sides just opened. Be one of the first to back yours.
+        Teams are open. Be one of the first to join yours.
       </p>
     );
   }

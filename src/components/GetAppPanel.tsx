@@ -96,7 +96,7 @@ export function GetAppProvider({ children }: { children: React.ReactNode }) {
 function PanelText({ reason }: { reason: Reason }) {
   const title =
     reason.kind === "back"
-      ? `You're backing ${reason.code}.`
+      ? `Join Team ${reason.code}.`
       : reason.kind === "join"
         ? "Join the Fan Battle."
         : reason.kind === "hearts"
@@ -110,30 +110,30 @@ function PanelText({ reason }: { reason: Reason }) {
       {reason.kind === "back" && (
         <>
           <p className="mt-3 text-lg leading-snug">
-            Get NextBucket and tap <strong>Back {reason.code}</strong> on the game at the top.
+            Get NextBucket and tap <strong>Join {reason.code}</strong> on the game at the top.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-            Nothing is saved on this website. Your side counts once you back it in the app, and
-            you can change it until tip-off. Already have NextBucket? Just open it.
+            Nothing is saved on this website. Your team counts once you join it in the app, and
+            you can switch until tip-off. Already have NextBucket? Just open it.
           </p>
         </>
       )}
       {reason.kind === "join" && (
         <p className="mt-3 text-lg leading-snug">
-          The game&rsquo;s on now. Get NextBucket and back a side on the game at the top. You can
-          join mid-game, and your side is fixed as soon as you pick it.
+          The game&rsquo;s on now. Get NextBucket and join a team on the game at the top. You can
+          join mid-game, and your team is fixed as soon as you join.
         </p>
       )}
       {reason.kind === "hearts" && (
         <p className="mt-3 text-lg leading-snug">
           {reason.live ? (
             <>
-              The game&rsquo;s on. Get NextBucket, back the {reason.team} and start calling baskets
+              The game&rsquo;s on. Get NextBucket, join the {reason.team} and start calling baskets
               now.
             </>
           ) : (
             <>
-              Want to do more than cheer? Get NextBucket, back the {reason.team}, and call the next
+              Want to do more than cheer? Get NextBucket, join the {reason.team}, and call the next
               basket during the game. Every call you land adds to the {reason.team} fans&rsquo; score,
               and the best 10 decide the Fan Battle.
             </>
@@ -222,7 +222,7 @@ export function BackButton({
       className={`${orange} w-full gap-2 ${size === "lg" ? "h-12 text-base" : "h-10 text-sm"}`}
     >
       <span aria-hidden className="h-2.5 w-2.5 rounded-full ring-1 ring-black/20" style={{ background: colour }} />
-      Back {code}
+      Join {code}
     </button>
   );
 }

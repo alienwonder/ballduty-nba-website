@@ -5,7 +5,7 @@ import StoreBadges from "@/components/StoreBadges";
 export const metadata: Metadata = {
   title: "How to play",
   description:
-    "Call the next basket while you watch the NBA, and back your team in a Fan Battle, where each side's best 10 fans are added up.",
+    "Call the next basket while you watch the NBA, and join your team in a Fan Battle, where each team's best 10 fans are added up.",
 };
 
 // The four steps were the home page until Nov 13, 2026. Their wording follows
@@ -35,11 +35,11 @@ const steps = [
 // (ballduty-nba/docs/Claude Code - Era/Plans/2026-11-13-Fan-Battle-Plan.md).
 const rules = [
   "We pick a game, usually between two teams with loud fanbases, and post it on the Fan Battle page.",
-  "Back one side for that game, in the NextBucket app. You can change sides until tip-off, and then your side is fixed. Arrive mid-game and you can still back a side, and it's fixed as soon as you pick it.",
+  "Join one team for that game, in the NextBucket app. You can switch teams until tip-off, and then your team is fixed. Arrive mid-game and you can still join a team, and it's fixed as soon as you join.",
   "Play as normal. Your Fan Battle points are your points from calls plus any bonus for syncing to your TV. Your pick for who wins the game doesn't count.",
-  "Each side's best 10 fans are added up, and the bigger total wins. So a smaller fanbase can beat a bigger one, and getting into your side's top 10 is a win of its own.",
+  "Each team's best 10 fans are added up, and the bigger total wins. So a smaller fanbase can beat a bigger one, and getting into your team's top 10 is a win of its own.",
   "Calls are free and there's no limit, so play every basket.",
-  "If you don't back a side, you still play as normal. You just don't count for either fanbase.",
+  "If you don't join a team, you still play as normal. You just don't count for either fanbase.",
 ];
 
 export default function HowToPlayPage() {
@@ -80,7 +80,7 @@ export default function HowToPlayPage() {
           <Link href="/results" className="text-[var(--accent)] underline underline-offset-2">
             Results
           </Link>{" "}
-          page, with the leaderboard name, side and points of each side&rsquo;s top 10. If you
+          page, with the leaderboard name, team and points of each team&rsquo;s top 10. If you
           haven&rsquo;t chosen a leaderboard name, your player number shows instead, such as
           Player BD047382. Your email and sign-in name never appear.
         </p>

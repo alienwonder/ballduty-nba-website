@@ -303,12 +303,12 @@ function plainHeadline(game: Game): Headline {
   if (game.state === "live") {
     return {
       headline: `${a} against ${h}, live now.`,
-      line: "Every call counts for your side. Each side's best 10 fans are added up, and the bigger total wins.",
+      line: "Every call counts for your team. Each team's best 10 fans are added up, and the bigger total wins.",
     };
   }
   return {
     headline: `${a} against ${h}.`,
-    line: "Pick your side, call the next basket all game, and your side's best 10 fans decide who wins.",
+    line: "Join your team, call the next basket all game, and your team's best 10 fans decide who wins.",
   };
 }
 

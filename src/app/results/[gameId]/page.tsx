@@ -73,7 +73,7 @@ export default async function ResultPage({ params }: Props) {
           {sides.map((s, i) => (
             <span key={s.code}>
               {i > 0 && " and "}
-              <strong>{fmt(game.fans[s.code])}</strong> backed {s.code}
+              <strong>{fmt(game.fans[s.code])}</strong> joined Team {s.code}
             </span>
           ))}
           .
