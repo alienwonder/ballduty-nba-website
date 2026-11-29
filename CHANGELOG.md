@@ -1,5 +1,9 @@
 # Changelog — NextBucket website
 
+## Nov 29, 2026 — The Join popup's wording matches the app
+
+Pete said "Nothing is saved on this website" sounded like AI, so the popup now says "Tapping here doesn't join you up. That happens in the app, and you can switch teams there until tip-off." Checked against the app, the popup also told visitors to tap Join "on the game at the top", which was wrong for every battle but the first, because the site has a Join button on each battle in the week and the app puts the next battle on Home first. It now says "find the GSW Fan Battle and tap Join GSW", and the live version says "find the live Fan Battle". The rest already matched the app's words: "Join GSW", switching until tip-off, and a team fixed once you join a live game. Type check passes. File: `src/components/GetAppPanel.tsx`.
+
 ## Nov 22, 2026 — Under the banner pictures, a slim row instead of the full poster
 
 Pete asked whether the team poster still fitted under the new banner pictures. Its big team codes, colour split and VS only repeated the pictures, but it held the only Join buttons, hearts and fan count on the page. So when a battle has pictures, the poster shrinks to one row under them: each team's Join button and hearts on its own colour, dimmed, then the fan count bar or "Teams are open" line as before. A battle without pictures keeps the full poster. During a game with hearts off the row is left out, so there's no empty band. Checked locally on a computer and at phone width with the real file, and with no sideways scroll. Type check and build pass. File: `src/components/FanBattleCards.tsx`.

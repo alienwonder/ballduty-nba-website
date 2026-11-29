@@ -110,18 +110,19 @@ function PanelText({ reason }: { reason: Reason }) {
       {reason.kind === "back" && (
         <>
           <p className="mt-3 text-lg leading-snug">
-            Get NextBucket and tap <strong>Join {reason.code}</strong> on the game at the top.
+            Get NextBucket, find the {reason.code} Fan Battle and tap{" "}
+            <strong>Join {reason.code}</strong>.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-            Nothing is saved on this website. Your team counts once you join it in the app, and
-            you can switch until tip-off. Already have NextBucket? Just open it.
+            Tapping here doesn&rsquo;t join you up. That happens in the app, and you can switch
+            teams there until tip-off. Already have NextBucket? Just open it.
           </p>
         </>
       )}
       {reason.kind === "join" && (
         <p className="mt-3 text-lg leading-snug">
-          The game&rsquo;s on now. Get NextBucket and join a team on the game at the top. You can
-          join mid-game, and your team is fixed as soon as you join.
+          The game&rsquo;s on now. Get NextBucket, find the live Fan Battle and join a team. You can
+          join mid-game, and once you join, your team is fixed.
         </p>
       )}
       {reason.kind === "hearts" && (
